@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>রাহিন টেলিকম এন্ড কনফেকশনারি</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green: #1a7a4a;
+      --green-dark: #115233;
+      --green-light: #e8f5ee;
+      --gold: #c9952a;
+      --gold-light: #fff8e8;
+      --text: #1e2d24;
+      --text-light: #4a5e52;
+      --white: #ffffff;
+      --bg: #f7faf8;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(0,0,0,0.10);
+      --shadow-hover: 0 8px 32px rgba(0,0,0,0.16);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ── TOP BAR ── */
+    .topbar {
+      background: var(--green-dark);
+      color: #cde8d8;
+      text-align: center;
+      padding: 8px 16px;
+      font-size: 0.88rem;
+    }
+    .topbar a { color: #a8dfc0; text-decoration: none; }
+
+    /* ── NAVBAR ── */
+    nav {
+      background: var(--green);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+    }
+    .nav-logo {
+      color: var(--white);
+      font-size: 1.25rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: #d4f0e2;
+      text-decoration: none;
+      font-size: 0.88rem;
+      padding: 5px 10px;
+      border-radius: 20px;
+      transition: background 0.2s;
+    }
+    .nav-links a:hover { background: rgba(255,255,255,0.18); color: #fff; }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--green-dark) 0%, #1e8a56 55%, #25a066 100%);
+      color: var(--white);
+      text-align: center;
+      padding: 70px 20px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 30px;
+      padding: 5px 18px;
+      font-size: 0.85rem;
+      margin-bottom: 18px;
+      letter-spacing: 0.5px;
+    }
+    .hero h1 {
+      font-size: clamp(1.9rem, 5vw, 3rem);
+      font-weight: 700;
+      margin-bottom: 12px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    .hero p {
+      font-size: 1.1rem;
+      color: #c5e8d6;
+      max-width: 520px;
+      margin: 0 auto 28px;
+    }
+    .hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--white);
+      padding: 13px 30px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 16px rgba(201,149,42,0.4);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(201,149,42,0.5); }
+    .btn-outline {
+      border: 2px solid rgba(255,255,255,0.6);
+      color: var(--white);
+      padding: 11px 28px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1rem;
+      transition: background 0.2s;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.15); }
+
+    /* ── INFO STRIP ── */
+    .info-strip {
+      background: var(--white);
+      border-bottom: 1px solid #e2ece6;
+    }
+    .info-inner {
+      max-width: 1100px;
+      margin: auto;
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      flex-wrap: wrap;
+    }
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 30px;
+      border-right: 1px solid #e2ece6;
+      flex: 1 1 200px;
+      min-width: 160px;
+    }
+    .info-item:last-child { border-right: none; }
+    .info-icon { font-size: 1.5rem; }
+    .info-label { font-size: 0.78rem; color: var(--text-light); }
+    .info-value { font-weight: 600; font-size: 0.95rem; color: var(--text); }
+
+    /* ── SECTION ── */
+    section { padding: 60px 20px; }
+    .section-inner { max-width: 1100px; margin: auto; }
+    .section-title {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .section-title h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 8px;
+    }
+    .section-title p { color: var(--text-light); font-size: 1rem; }
+    .title-line {
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--green), var(--gold));
+      border-radius: 2px;
+      margin: 10px auto 0;
+    }
+
+    /* ── CATEGORY GRID ── */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 22px;
+    }
+    .cat-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s, box-shadow 0.25s;
+      cursor: default;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+    .cat-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
+    .cat-img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+      background: #e2ece6;
+    }
+    .cat-body { padding: 16px 18px 18px; }
+    .cat-icon { font-size: 1.6rem; margin-bottom: 6px; }
+    .cat-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 5px;
+    }
+    .cat-desc { font-size: 0.85rem; color: var(--text-light); line-height: 1.5; }
+    .cat-tag {
+      display: inline-block;
+      margin-top: 10px;
+      background: var(--green-light);
+      color: var(--green-dark);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 12px;
+    }
+
+    /* ── SWEETS HIGHLIGHT ── */
+    .highlight-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+    @media (max-width: 700px) { .highlight-grid { grid-template-columns: 1fr; } }
+    .highlight-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .highlight-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+    .highlight-body { padding: 20px; flex: 1; }
+    .highlight-body h3 { font-size: 1.2rem; font-weight: 700; color: var(--green-dark); margin-bottom: 8px; }
+    .highlight-body p { font-size: 0.9rem; color: var(--text-light); }
+
+    /* ── PRODUCT TAGS (sub-items) ── */
+    .tag-cloud { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .tag {
+      background: var(--green-light);
+      color: var(--green-dark);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .tag-gold { background: var(--gold-light); color: #7a5a10; }
+
+    /* ── GALLERY ── */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px;
+    }
+    .gallery-grid img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s;
+      cursor: pointer;
+    }
+    .gallery-grid img:hover { transform: scale(1.03); }
+
+    /* ── LIGHTBOX ── */
+    #lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.88);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    #lightbox.open { display: flex; }
+    #lightbox img {
+      max-width: 92vw;
+      max-height: 88vh;
+      border-radius: 10px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+    }
+    #lightbox-close {
+      position: absolute;
+      top: 18px; right: 24px;
+      color: #fff;
+      font-size: 2rem;
+      cursor: pointer;
+      background: none; border: none;
+      line-height: 1;
+    }
+
+    /* ── CONTACT ── */
+    .contact-section { background: var(--green-dark); color: var(--white); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    @media (max-width: 650px) { .contact-grid { grid-template-columns: 1fr; } }
+    .contact-grid h2 { font-size: 1.7rem; font-weight: 700; margin-bottom: 18px; }
+    .contact-grid p { color: #b0d4be; font-size: 0.95rem; margin-bottom: 24px; }
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .contact-item-icon {
+      width: 44px; height: 44px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .contact-item-text strong { display: block; font-size: 0.8rem; color: #8cbfa4; margin-bottom: 2px; }
+    .contact-item-text span { font-size: 1rem; }
+    .whatsapp-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #25D366;
+      color: var(--white);
+      padding: 14px 28px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 16px rgba(37,211,102,0.35);
+    }
+    .whatsapp-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(37,211,102,0.5); }
+    .map-placeholder {
+      background: rgba(255,255,255,0.07);
+      border-radius: var(--radius);
+      height: 260px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      border: 1px solid rgba(255,255,255,0.1);
+      text-align: center;
+      padding: 20px;
+    }
+    .map-placeholder span { font-size: 3rem; }
+    .map-placeholder p { color: #8cbfa4; font-size: 0.9rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0c3b22;
+      color: #6aa882;
+      text-align: center;
+      padding: 24px 20px;
+      font-size: 0.88rem;
+    }
+    footer strong { color: #a0d4b6; }
+
+    /* ── FLOATING WA ── */
+    .wa-float {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 200;
+      background: #25D366;
+      color: #fff;
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.7rem;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.5);
+      transition: transform 0.2s;
+    }
+    .wa-float:hover { transform: scale(1.1); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .info-item { padding: 12px 16px; }
+      .cat-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; }
+      .cat-img { height: 150px; }
+    }
+
+    @media (max-width: 480px) {
+      .hero { padding: 50px 16px 44px; }
+      .cat-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  📞 যোগাযোগ করুন: <a href="tel:+8801621644339">+880 1621-644339</a> &nbsp;|&nbsp; 📍 পয়ালগাছা পশ্চিম বাজার
+</div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#">🏪 রাহিন কনফেকশনারি</a>
+    <div class="nav-links">
+      <a href="#categories">পণ্যসমূহ</a>
+      <a href="#sweets">মিষ্টি ও কেক</a>
+      <a href="#gallery">গ্যালারি</a>
+      <a href="#contact">যোগাযোগ</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">পয়ালগাছা পশ্চিম বাজার</div>
+  <h1>রাহিন টেলিকম এন্ড কনফেকশনারি</h1>
+  <p>সেরা মানের পণ্য, সেরা দাম — আপনার পরিবারের প্রতিটি প্রয়োজনে আমরা আছি</p>
+  <div class="hero-actions">
+    <a class="btn-primary" href="#categories">পণ্য দেখুন</a>
+    <a class="btn-outline" href="#contact">যোগাযোগ করুন</a>
+  </div>
+</div>
+
+<!-- INFO STRIP -->
+<div class="info-strip">
+  <div class="info-inner">
+    <div class="info-item">
+      <div class="info-icon">📍</div>
+      <div>
+        <div class="info-label">ঠিকানা</div>
+        <div class="info-value">পয়ালগাছা পশ্চিম বাজার</div>
+      </div>
+    </div>
+    <div class="info-item">
+      <div class="info-icon">📞</div>
+      <div>
+        <div class="info-label">যোগাযোগ</div>
+        <div class="info-value">+880 1621-644339</div>
+      </div>
+    </div>
+    <div class="info-item">
+      <div class="info-icon">🛍️</div>
+      <div>
+        <div class="info-label">পণ্যের ধরন</div>
+        <div class="info-value">১৩+ ক্যাটাগরি</div>
+      </div>
+    </div>
+    <div class="info-item">
+      <div class="info-icon">🎂</div>
+      <div>
+        <div class="info-label">বিশেষ সেবা</div>
+        <div class="info-value">কাস্টম কেক অর্ডার</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section id="categories" style="background: var(--bg);">
+  <div class="section-inner">
+    <div class="section-title">
+      <h2>আমাদের পণ্যসমূহ</h2>
+      <p>সকল ধরনের নিত্যপ্রয়োজনীয় পণ্য এক ছাদের নিচে</p>
+      <div class="title-line"></div>
+    </div>
+    <div class="cat-grid">
+
+      <!-- Baby Food -->
+      <a class="cat-card" href="#gallery">
+        <img class="cat-img" src="WhatsApp Image 2026-05-29 at 11.06.03 PM (2).jpeg" alt="শিশু খাদ্য" />
+        <div class="cat-body">
+          <div class="cat-icon">🍼</div>
+          <div class="cat-name">শিশু খাদ্য</div>
+          <div class="cat-desc">Biomil, NAN, Eldobaby, Lactogen, Nido, Cerelac, Baby Luck, Baby Oats ও আরো অনেক কিছু</div>
+          <span class="cat-tag">ইনফ্যান্ট ফর্মুলা</span>
+        </div>
+      </a>
+
+      <!-- Cold Drinks -->
+      <a class="cat-card" href="#gallery">
+        <img class="cat-img" src="WhatsApp Image 2026-05-29 at 11.06.04 PM (1).jpeg" alt="কোল্ড ড্রিংকস" />
+        <div class="cat-body">
+          <div class="cat-icon">🥤</div>
+          <div class="cat-name">কোল্ড ড্রিংকস</div>
+          <div class="cat-desc">Coca-Cola, Pepsi, Mojo, Speed, Mountain Dew, 7Up, Fanta, Amul Kool, Drinko, Rivera ও আরো</div>
+          <span class="cat-tag">ঠান্ডা পানীয়</span>
+        </div>
+      </a>
+
+      <!-- Ice Cream -->
+      <a class="cat-card" href="#gallery">
+        <img class="cat-img" src="WhatsApp Image 2026-05-29 at 11.06.08 PM (2).jpeg" alt="আইসক্রিম" />
+        <div class="cat-body">
+          <div class="cat-icon">🍦</div>
+          <div class="cat-name">আইসক্রিম</div>
+          <div class="cat-desc">Igloo-র বিভিন্ন স্বাদের আইসক্রিম — স্টিক, কাপ, স্যান্ডউইচ ও ফ্যামিলি প্যাক</div>
+          <span class="cat-tag">Igloo</span>
+        </div>
+      </a>
+
+      <!-- Dates & Dry Fruits -->
+      <a class="cat-card" href="#gallery">
+        <img class="cat-img" src="WhatsApp Image 2026-05-29 at 11.06.04 PM.jpeg" alt="খেজুর ও ড্রাই ফ্রুটস" />
+        <div class="cat-body">
+          <div class="cat-icon">🌴</div>
+          <div class="cat-name">খেজুর ও ড্রাই ফ্রুটস</div>
+          <div class="cat-desc">আজওয়া, মরিয়ম, মেডজুলসহ বিভিন্ন ধরনের খেজুর, কাজু, আমন্ড, মিক্সড নাটস, চিয়া সিড</div>
+          <span class="cat-tag">প্রিমিয়াম মানের</span>
+        </div>
+      </a>
+
+      <!-- Sweets -->
+      <a class="cat-card" href="#sweets">
+        <img class="cat-img" src="WhatsApp Image 2026-05-29 at 11.05.44 PM (1).jpeg" alt="মিষ্টি" />
+        <div class="cat-body">
+          <div class="cat-icon">🍮</div>
+          <div class="cat-name">মিষ্টি</div>
+          <div class="cat-desc">রসগোল্লা, চমচম, লাড্ডু, পান্তুয়া, কালোজাম, বরফি, সন্দেশ ও কুমিল্লার মাত্রি ভান্ডার মিষ্টি</div>
+          <span class="cat-tag">দেশীয় মিষ্টি</span>
+        </div>
+      </a>
+
+      <!-- Cake -->
+      <a class="cat-card" href="#sweets">
+        <img class="cat-img" src="WhatsApp Image 2026-05-29 at 11.06.00 PM (2).jpeg" alt="কেক" />
+        <div class="cat-body">
+          <div class="cat-icon">🎂</div>
+          <div class="cat-name">কাস্টম কেক</div>
+          <div class="cat-desc">জন্মদিন, বিবাহবার্ষিকী, গায়ে হলুদ — যেকোনো অনুষ্ঠানের জন্য সুন্দর ক্রিম কেক অর্ডার করুন</div>
+          <span class="cat-tag">অর্ডারে তৈরি</span>
+        </div>
+      </a>
+
+      <!-- Chocolate & Candy -->
+      <a class="cat-card" href="#gallery">
+        <img class="cat-img" src="WhatsApp Image 2026-05-29 at 11.06.08 PM.jpeg" alt="চকলেট ও ক্যান্ডি" />
+        <div class="cat-body">
+          <div class="cat-icon">🍫</div>
+          <div class="cat-name">চকলেট ও ক্যান্ডি</div>
+          <div class="cat-desc">KitKat, Snickers, Bounty, Wafers, Dex, Lacto ও বিভিন্ন ধরনের মিষ্টি ক্যান্ডি</div>
+          <span class="cat-tag">আমদানিকৃত</span>
+        </div>
+      </a>
+
+      <!-- Cosmetics -->
+      <a class="cat-card" href="#gallery">
+        <img class="cat-img" src="WhatsApp Image 2026-05-29 at 11.05.47 PM.jpeg" alt="কসমেটিক্স" />
+        <div class="cat-body">
+          <div class="cat-icon">💄</div>
+          <div class="cat-name">কসমেটিক্স</div>
+          <div class="cat-desc">শ্যাম্পু, হেয়ার অয়েল, লোশন, ফেস ওয়াশ, ক্রিম, পারফিউম ও সৌন্দর্য সামগ্রী</div>
+          <span class="cat-tag">বিউটি কেয়ার</span>
+        </div>
+      </a>
+
+      <!-- Biscuits & Bakery -->
+      <a class="cat-card" href="#gallery">
+        <img class="cat-img" src="WhatsApp Image 2026-05-29 at 11.05.45 PM.jpeg" alt="বিস্কুট ও বেকারি" />
+        <div class="cat-body">
+          <div class="cat-icon">🍪</div>
+          <div class="cat-name">বিস্কুট ও বেকারি</div>
+          <div class="cat-desc">Marie, Nabisco, Hob Nob, Energy, Tip, Ulala, Chocolate Cookies, Dan Cake টিফিন কেক ও আরো</div>
+          <span class="cat-tag">স্ন্যাক্স</span>
+        </div>
+      </a>
+
+      <!-- Rice, Flour & Oil -->
+      <a class="cat-card" href="#gallery">
+        <img class="cat-img" src="WhatsApp Image 2026-05-29 at 11.05.44 PM.jpeg" alt="চাল, আটা ও তেল" />
+        <div class="cat-body">
+          <div class="cat-icon">🌾</div>
+          <div class="cat-name">চাল, আটা ও তেল</div>
+          <div class="cat-desc">Teer সয়াবিন তেল, Teer আটা, মিনিকেট চাল, নাজিরশাইল চাল ও চালের গুড়া</div>
+          <span class="cat-tag">নিত্যপণ্য</span>
+        </div>
+      </a>
+
+      <!-- Spices & Noodles -->
+      <a class="cat-card" href="#gallery">
+        <img class="cat-img" src="WhatsApp Image 2026-05-29 at 11.06.08 PM (1).jpeg" alt="মশলা ও নুডলস" />
+        <div class="cat-body">
+          <div class="cat-icon">🌶️</div>
+          <div class="cat-name">মশলা ও নুডলস</div>
+          <div class="cat-desc">Radhuni বিরিয়ানি, কাবাব, মেজবানি, চটপটি মশলা ও Maggi নুডলস</div>
+          <span class="cat-tag">রান্নাঘর</span>
+        </div>
+      </a>
+
+      <!-- Snacks & Popcorn -->
+      <a class="cat-card" href="#gallery">
+        <img class="cat-img" src="WhatsApp Image 2026-05-29 at 11.06.07 PM (1).jpeg" alt="স্ন্যাকস ও পপকর্ন" />
+        <div class="cat-body">
+          <div class="cat-icon">🍿</div>
+          <div class="cat-name">স্ন্যাকস ও পপকর্ন</div>
+          <div class="cat-desc">Kazi Farms Kitchen: Rainbow Popcorn, BBQ Popcorn, Caramel Popcorn ও চানাচুর</div>
+          <span class="cat-tag">Kazi Farms</span>
+        </div>
+      </a>
+
+      <!-- Stationery -->
+      <a class="cat-card" href="#contact">
+        <div style="height:190px; background: linear-gradient(135deg, #e8f5ee, #d4ecdd); display:flex; align-items:center; justify-content:center; font-size:4rem;">✏️</div>
+        <div class="cat-body">
+          <div class="cat-icon">📚</div>
+          <div class="cat-name">স্টেশনারি</div>
+          <div class="cat-desc">কলম, পেন্সিল, খাতা, রাবার, স্কেল সহ স্কুল ও অফিসের সকল স্টেশনারি সামগ্রী</div>
+          <span class="cat-tag">শিক্ষা সামগ্রী</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- SWEETS & CAKE HIGHLIGHT -->
+<section id="sweets" style="background: var(--white);">
+  <div class="section-inner">
+    <div class="section-title">
+      <h2>মিষ্টি ও কেক</h2>
+      <p>ঐতিহ্যবাহী বাংলার মিষ্টি এবং বিশেষ অনুষ্ঠানের কাস্টম কেক</p>
+      <div class="title-line"></div>
+    </div>
+
+    <div class="highlight-grid" style="margin-bottom:30px;">
+      <div class="highlight-card">
+        <img src="WhatsApp Image 2026-05-29 at 11.05.44 PM (1).jpeg" alt="দেশীয় মিষ্টি" />
+        <div class="highlight-body">
+          <h3>🍮 দেশীয় মিষ্টি</h3>
+          <p>বিভিন্ন ধরনের তাজা মিষ্টি পাওয়া যায়। কুমিল্লার বিখ্যাত মাত্রি ভান্ডার মিষ্টিও রয়েছে।</p>
+          <div class="tag-cloud">
+            <span class="tag">রসগোল্লা</span>
+            <span class="tag">চমচম</span>
+            <span class="tag">লাড্ডু</span>
+            <span class="tag">কালোজাম</span>
+            <span class="tag">পান্তুয়া</span>
+            <span class="tag">বরফি</span>
+            <span class="tag">সন্দেশ</span>
+            <span class="tag">নারকেল লাড্ডু</span>
+          </div>
+        </div>
+      </div>
+      <div class="highlight-card">
+        <img src="WhatsApp Image 2026-05-29 at 11.05.58 PM (1).jpeg" alt="কাস্টম কেক" />
+        <div class="highlight-body">
+          <h3>🎂 কাস্টম কেক অর্ডার</h3>
+          <p>যেকোনো অনুষ্ঠানের জন্য আপনার পছন্দের ডিজাইনে কেক অর্ডার করুন। আগে থেকে অর্ডার দিন।</p>
+          <div class="tag-cloud">
+            <span class="tag tag-gold">জন্মদিন</span>
+            <span class="tag tag-gold">বিবাহবার্ষিকী</span>
+            <span class="tag tag-gold">গায়ে হলুদ</span>
+            <span class="tag tag-gold">বিবাহ</span>
+            <span class="tag tag-gold">হার্ট শেপ</span>
+            <span class="tag tag-gold">কাস্টম লেখা</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cake gallery -->
+    <h3 style="text-align:center; color:var(--green-dark); font-size:1.1rem; margin-bottom:18px;">🎨 কিছু কেকের নমুনা</h3>
+    <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(170px,1fr)); gap:12px;">
+      <img src="WhatsApp Image 2026-05-29 at 11.05.58 PM (1).jpeg" alt="কেক" style="width:100%;height:170px;object-fit:cover;border-radius:12px;box-shadow:var(--shadow);" />
+      <img src="WhatsApp Image 2026-05-29 at 11.05.59 PM (1).jpeg" alt="কেক" style="width:100%;height:170px;object-fit:cover;border-radius:12px;box-shadow:var(--shadow);" />
+      <img src="WhatsApp Image 2026-05-29 at 11.05.59 PM (2).jpeg" alt="কেক" style="width:100%;height:170px;object-fit:cover;border-radius:12px;box-shadow:var(--shadow);" />
+      <img src="WhatsApp Image 2026-05-29 at 11.06.00 PM (1).jpeg" alt="কেক" style="width:100%;height:170px;object-fit:cover;border-radius:12px;box-shadow:var(--shadow);" />
+      <img src="WhatsApp Image 2026-05-29 at 11.06.00 PM (2).jpeg" alt="কেক" style="width:100%;height:170px;object-fit:cover;border-radius:12px;box-shadow:var(--shadow);" />
+      <img src="WhatsApp Image 2026-05-29 at 11.06.00 PM.jpeg" alt="কেক" style="width:100%;height:170px;object-fit:cover;border-radius:12px;box-shadow:var(--shadow);" />
+      <img src="WhatsApp Image 2026-05-29 at 11.06.01 PM (1).jpeg" alt="কেক" style="width:100%;height:170px;object-fit:cover;border-radius:12px;box-shadow:var(--shadow);" />
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" style="background: var(--bg);">
+  <div class="section-inner">
+    <div class="section-title">
+      <h2>দোকানের গ্যালারি</h2>
+      <p>আমাদের পণ্যের সম্পূর্ণ সংগ্রহের একটি ঝলক</p>
+      <div class="title-line"></div>
+    </div>
+    <div class="gallery-grid">
+      <img src="WhatsApp Image 2026-05-29 at 11.05.44 PM.jpeg" alt="চাল তেল আটা" onclick="openLightbox(this)" />
+      <img src="WhatsApp Image 2026-05-29 at 11.05.45 PM.jpeg" alt="বিস্কুট বেকারি" onclick="openLightbox(this)" />
+      <img src="WhatsApp Image 2026-05-29 at 11.05.47 PM.jpeg" alt="কসমেটিক্স" onclick="openLightbox(this)" />
+      <img src="WhatsApp Image 2026-05-29 at 11.05.48 PM (1).jpeg" alt="মিষ্টি" onclick="openLightbox(this)" />
+      <img src="WhatsApp Image 2026-05-29 at 11.05.48 PM (2).jpeg" alt="শিশু খাদ্য" onclick="openLightbox(this)" />
+      <img src="WhatsApp Image 2026-05-29 at 11.05.48 PM.jpeg" alt="শিশু খাদ্য" onclick="openLightbox(this)" />
+      <img src="WhatsApp Image 2026-05-29 at 11.05.58 PM.jpeg" alt="বিস্কুট" onclick="openLightbox(this)" />
+      <img src="WhatsApp Image 2026-05-29 at 11.06.01 PM.jpeg" alt="বিস্কুট" onclick="openLightbox(this)" />
+      <img src="WhatsApp Image 2026-05-29 at 11.06.02 PM (2).jpeg" alt="মিষ্টি" onclick="openLightbox(this)" />
+      <img src="WhatsApp Image 2026-05-29 at 11.06.03 PM (1).jpeg" alt="ড্রাই ফ্রুটস" onclick="openLightbox(this)" />
+      <img src="WhatsApp Image 2026-05-29 at 11.06.03 PM (2).jpeg" alt="শিশু খাদ্য" onclick="openLightbox(this)" />
+      <img src="WhatsApp Image 2026-05-29 at 11.06.03 PM (3).jpeg" alt="খেজুর" onclick="openLightbox(this)" />
+      <img src="WhatsApp Image 2026-05-29 at 11.06.03 PM.jpeg" alt="কসমেটিক্স" onclick="openLightbox(this)" />
+      <img src="WhatsApp Image 2026-05-29 at 11.06.04 PM (1).jpeg" alt="কোল্ড ড্রিংকস" onclick="openLightbox(this)" />
+      <img src="WhatsApp Image 2026-05-29 at 11.06.04 PM.jpeg" alt="খেজুর" onclick="openLightbox(this)" />
+      <img src="WhatsApp Image 2026-05-29 at 11.06.05 PM (1).jpeg" alt="Amul Kool" onclick="openLightbox(this)" />
+      <img src="WhatsApp Image 2026-05-29 at 11.06.05 PM (2).jpeg" alt="খেজুর" onclick="openLightbox(this)" />
+      <img src="WhatsApp Image 2026-05-29 at 11.06.05 PM.jpeg" alt="কোল্ড ড্রিংকস" onclick="openLightbox(this)" />
+      <img src="WhatsApp Image 2026-05-29 at 11.06.06 PM (1).jpeg" alt="খেজুর" onclick="openLightbox(this)" />
+      <img src="WhatsApp Image 2026-05-29 at 11.06.06 PM (2).jpeg" alt="খেজুর" onclick="openLightbox(this)" />
+      <img src="WhatsApp Image 2026-05-29 at 11.06.06 PM.jpeg" alt="খেজুর" onclick="openLightbox(this)" />
+      <img src="WhatsApp Image 2026-05-29 at 11.06.07 PM (1).jpeg" alt="পপকর্ন" onclick="openLightbox(this)" />
+      <img src="WhatsApp Image 2026-05-29 at 11.06.07 PM.jpeg" alt="চালের গুড়া" onclick="openLightbox(this)" />
+      <img src="WhatsApp Image 2026-05-29 at 11.06.08 PM (1).jpeg" alt="মশলা" onclick="openLightbox(this)" />
+      <img src="WhatsApp Image 2026-05-29 at 11.06.08 PM (2).jpeg" alt="আইসক্রিম" onclick="openLightbox(this)" />
+      <img src="WhatsApp Image 2026-05-29 at 11.06.08 PM (3).jpeg" alt="কোল্ড ড্রিংকস" onclick="openLightbox(this)" />
+      <img src="WhatsApp Image 2026-05-29 at 11.06.08 PM.jpeg" alt="চকলেট" onclick="openLightbox(this)" />
+      <img src="WhatsApp Image 2026-05-29 at 11.06.09 PM (1).jpeg" alt="কোল্ড ড্রিংকস" onclick="openLightbox(this)" />
+      <img src="WhatsApp Image 2026-05-29 at 11.06.09 PM.jpeg" alt="মাত্রি ভান্ডার" onclick="openLightbox(this)" />
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div>
+        <h2>আমাদের সাথে যোগাযোগ করুন</h2>
+        <p>পণ্য অর্ডার, মূল্য জানতে বা কেক অর্ডার করতে সরাসরি যোগাযোগ করুন।</p>
+
+        <div class="contact-item">
+          <div class="contact-item-icon">📞</div>
+          <div class="contact-item-text">
+            <strong>ফোন নম্বর</strong>
+            <span>+880 1621-644339</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📍</div>
+          <div class="contact-item-text">
+            <strong>ঠিকানা</strong>
+            <span>পয়ালগাছা পশ্চিম বাজার</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">🕐</div>
+          <div class="contact-item-text">
+            <strong>খোলার সময়</strong>
+            <span>সকাল থেকে রাত পর্যন্ত (প্রতিদিন)</span>
+          </div>
+        </div>
+
+        <a class="whatsapp-btn" href="https://wa.me/8801621644339" target="_blank">
+          <span>💬</span> WhatsApp-এ মেসেজ করুন
+        </a>
+      </div>
+
+      <div class="map-placeholder">
+        <span>📍</span>
+        <strong style="color:#fff; font-size:1.1rem;">রাহিন টেলিকম এন্ড কনফেকশনারি</strong>
+        <p>পয়ালগাছা পশ্চিম বাজার</p>
+        <a href="https://www.google.com/maps/search/পয়ালগাছা+পশ্চিম+বাজার" target="_blank"
+           style="background:rgba(255,255,255,0.12); color:#a8dfc0; padding:10px 22px; border-radius:20px; text-decoration:none; font-size:0.9rem; border:1px solid rgba(255,255,255,0.2);">
+          🗺️ গুগল ম্যাপে দেখুন
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>রাহিন টেলিকম এন্ড কনফেকশনারি</strong></p>
+  <p style="margin-top:6px;">পয়ালগাছা পশ্চিম বাজার &nbsp;|&nbsp; ফোন: +880 1621-644339</p>
+  <p style="margin-top:10px; font-size:0.8rem;">© ২০২৬ সর্বস্বত্ব সংরক্ষিত</p>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a class="wa-float" href="https://wa.me/8801621644339" target="_blank" title="WhatsApp">💬</a>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" onclick="closeLightbox()">
+  <button id="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lightbox-img" src="" alt="" />
+</div>
+
+<script>
+  function openLightbox(img) {
+    document.getElementById('lightbox-img').src = img.src;
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  document.getElementById('lightbox-img').addEventListener('click', e => e.stopPropagation());
+</script>
+
+</body>
+</html>
